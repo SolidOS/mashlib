@@ -49,6 +49,10 @@ Mashlib webpack now supports two explicit resolution modes:
 - `package` mode: default. Resolves `solid-ui` and `solid-panes` from `node_modules`, which is the correct behavior for npm installs and published builds.
 - `workspace` mode: opt-in. Resolves selected SolidOS packages from sibling workspace source trees for local linked development.
 
+Both modes use the ES module entry points for `solid-ui`. Mixing its CommonJS
+and ES module builds in the browser can register a custom element from one
+build and attempt to construct it from the other.
+
 Use these scripts for local workspace builds:
 
 - `npm run build:workspace`

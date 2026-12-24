@@ -101,6 +101,9 @@ function createCommonConfig (resolutionMode) {
         {
           test: /pdf\.worker\.min\.mjs$/,
           type: 'asset/resource',
+          generator: {
+            filename: '[contenthash][ext]',
+          },
         },
         {
           test: /\.(mjs|js|ts)$/,

@@ -73,11 +73,10 @@ global.panes.runDataBrowser = function (uri?:string|$rdf.NamedNode|null) {
 
   // Authenticate the user
   SolidLogic.authn.checkUser()
-    .then(() => panes.initMainPage(
-      SolidLogic.solidLogicSingleton.store,
-      uri,
-      buildRenderEnvironment()
-    ))
+    .then(() => {
+      const store = SolidLogic.solidLogicSingleton.store
+      return panes.initMainPage(store, uri, buildRenderEnvironment())
+    })
     .then(() => {
       mainPageStarted = true
       // Re-sync in case layout/theme changed between snapshot and outliner init
